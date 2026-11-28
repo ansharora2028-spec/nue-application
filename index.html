@@ -744,6 +744,8 @@ dialog.sheet::backdrop { background: rgba(20,17,15,.45); backdrop-filter: blur(6
   sheet.addEventListener('close', function () { document.documentElement.style.overflow = ''; document.getElementById('openAudit').focus(); });
   document.getElementById('openAudit').addEventListener('click', openSheet);
   document.getElementById('closeAudit').addEventListener('click', closeSheet);
+  function deepLink() { if (location.hash === '#seo-audit' && !sheet.open) { document.getElementById('audit').scrollIntoView(); openSheet(); } }
+  deepLink(); window.addEventListener('hashchange', deepLink);
   sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
 
   document.getElementById('copy').addEventListener('click', function () {
